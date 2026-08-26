@@ -1,0 +1,25 @@
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*token*.json
+secrets/
+private/
+
+# Runtime data
+*.db
+*.sqlite
+*.sqlite3
+state/
+logs/
+cache/
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

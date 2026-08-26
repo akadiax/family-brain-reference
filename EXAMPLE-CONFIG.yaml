@@ -1,0 +1,66 @@
+# Synthetic, non-secret example configuration.
+# Put tokens, OAuth credentials and real resource IDs in private Hermes configuration.
+
+household:
+  display_name: Example Household
+  timezone: Europe/London
+  language: English
+  adults:
+    - id: adult-1
+      display_name: Alex
+      approver: true
+    - id: adult-2
+      display_name: Jamie
+      approver: true
+  children:
+    - id: child-1
+      display_name: Sam
+
+model:
+  recommendation: current-strong-gpt-with-tools-and-vision
+  reasoning: medium
+
+telegram:
+  family_group_name: Example Family
+  bot_token_from_private_config: TELEGRAM_BOT_TOKEN
+  family_chat_id_from_private_config: FAMILY_CHAT_ID
+  allowed_user_ids_from_private_config: FAMILY_ALLOWED_USER_IDS
+  respond_naturally_in_group: true
+
+google:
+  assistant_account: family-assistant@example.com
+  cloud_project_name: household-assistant
+  calendar:
+    display_name: Our Family
+    calendar_id_from_private_config: FAMILY_CALENDAR_ID
+  drive:
+    root_name: Family
+    root_id_from_private_config: FAMILY_DRIVE_ROOT_ID
+    uploads_require_adult_approval: true
+  gmail:
+    approved_forwarders_from_private_config: FAMILY_APPROVED_FORWARDERS
+    polling_interval: 1h
+    mark_exact_message_read_after_success: true
+  oauth_scopes:
+    - https://www.googleapis.com/auth/gmail.modify
+    - https://www.googleapis.com/auth/calendar.events
+    - https://www.googleapis.com/auth/drive.file
+    - https://www.googleapis.com/auth/drive.metadata.readonly
+
+family_brain_store:
+  implementation: household-choice
+  location_from_private_config: FAMILY_BRAIN_STORE_LOCATION
+  require_write_readback: true
+
+policy:
+  timed_event_reminders:
+    - 1h
+  date_only_reminder:
+    enabled: false
+    ask_for_event_time: true
+  calendar_notifications:
+    configured_separately: true
+  outbound_email_requires_approval: true
+  attendees_require_approval: true
+  ambiguous_calendar_change_requires_approval: true
+  medical_interpretation_allowed: false
